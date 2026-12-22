@@ -628,26 +628,6 @@ const allProjects: Project[] = [
   // ---------- Curriculum Design ----------
   {
     ...empty,
-    slug: "english-grades-10-12",
-    title: "English eLearning, Grades 10–12",
-    pathway: "curriculum-design",
-    status: "published",
-    selected: false,
-    summary: "A three-grade English course suite for Stella Pryde Academy.",
-    audience: "Learners in Grades 10–12",
-    role: "Chief Instructional Designer",
-    solution:
-      "A coherent programme: I designed the courses, developed the digital materials and managed the Moodle environment.",
-    tools: [
-      "Moodle",
-      "Articulate Storyline 360",
-      "Rise 360",
-      "Genially",
-      "WeAreLearning",
-    ],
-  },
-  {
-    ...empty,
     slug: "teach-esl-like-a-pro",
     title: "Teach ESL Like a Pro",
     pathway: "curriculum-design",
@@ -717,47 +697,6 @@ const allProjects: Project[] = [
         height: 1086,
       },
     ],
-  },
-  {
-    ...empty,
-    slug: "teachvanta-career-passport",
-    title: "Career Passport Simulation",
-    pathway: "learning-platforms",
-    status: "published",
-    selected: false,
-    summary: "Guided software practice for TeachVanta users.",
-    challenge:
-      "Teachers need to bring credentials, experience and evidence together in one career-ready profile.",
-    audience: "Educators",
-    role: "Instructional and software simulation design",
-    designDecisions: [
-      {
-        decision: "Show it, then practise it",
-        reason: "A narrated tour comes first. Guided tasks follow.",
-      },
-      {
-        decision: "Follow one educator",
-        reason:
-          "Ada Okafor, a fictional teacher, gives each task a realistic context.",
-      },
-    ],
-    solution:
-      "A product simulation with ten guided tasks, each with hints and feedback.",
-    learnersDo: [
-      "Add professional information",
-      "Review qualifications and experience",
-      "Add a skill with evidence",
-      "Search, save and check teaching roles",
-      "Set a career goal",
-      "Run a readiness analysis",
-    ],
-    tools: ["AI-assisted development"],
-    liveUrl: "https://claude.ai/artifact/Cjr8QaQ8DVW2Rt3puna39X",
-    video: {
-      kind: "link",
-      src: "https://claude.ai/artifact/Cjr8QaQ8DVW2Rt3puna39X#watch-demo",
-    },
-    note: "A standalone prototype with fictional data and sample vacancies. It is not connected to the live TeachVanta application.",
   },
   {
     ...empty,
