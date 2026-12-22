@@ -7,7 +7,9 @@ export type Video =
   /** A file in /public, e.g. "/video/intro.mp4". Captions are a .vtt file. */
   | { kind: "file"; src: string; captions?: string; poster?: string }
   /** An embed address, e.g. "https://www.youtube-nocookie.com/embed/VIDEO_ID" */
-  | { kind: "embed"; src: string };
+  | { kind: "embed"; src: string }
+  /** A page that hosts the video. Shown as a button. */
+  | { kind: "link"; src: string };
 
 export const site = {
   name: "Global Amaka",
@@ -33,8 +35,16 @@ export const contactLinks: {
   text: string;
   href: string | null;
 }[] = [
-  { label: "Email", text: "", href: null },
-  { label: "LinkedIn", text: "", href: null },
+  {
+    label: "Email",
+    text: "Send an email",
+    href: "mailto:mbaegbuchiamaka006@gmail.com",
+  },
+  {
+    label: "LinkedIn",
+    text: "View my profile",
+    href: "https://www.linkedin.com/in/chiamaka-mbaegbu-080370126",
+  },
   { label: "Book a call", text: "", href: null },
 ];
 
@@ -69,14 +79,14 @@ export const processSteps = [
 export const academy = {
   name: "The360Degrees Academy",
   role: "Founder and Chief Learning Officer",
-  summary: "The academy I founded and lead.",
-  url: null as string | null,
+  summary: "A home for practical courses and professional growth.",
+  url: "https://www.the360degreesacademy.com.ng" as string | null,
   projectSlug: "the360degrees-academy",
 };
 
 export const about = {
   statement:
-    "Instructional design is the centre of my work. Everything else grows from it.",
+    "15 years of teaching taught me to ask one question first: what should someone be able to do after this?",
   disciplines: [
     {
       title: "Instructional Designer",

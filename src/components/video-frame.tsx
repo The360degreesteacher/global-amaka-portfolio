@@ -1,4 +1,5 @@
 import type { Video } from "@/data/site";
+import { ButtonLink } from "./button-link";
 
 export function VideoFrame({
   video,
@@ -38,6 +39,14 @@ export function VideoFrame({
           <p className="mt-2">{note}</p>
         </div>
       </div>
+    );
+  }
+
+  if (video.kind === "link") {
+    return (
+      <ButtonLink href={video.src} variant="pink-on-light">
+        Watch the demonstration
+      </ButtonLink>
     );
   }
 

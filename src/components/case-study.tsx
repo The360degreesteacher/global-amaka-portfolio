@@ -9,7 +9,7 @@ import { VideoFrame } from "./video-frame";
 
 function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-5 border-t border-line py-12 md:grid-cols-[14rem_1fr] md:gap-12">
+    <section className="grid gap-5 border-t border-line py-12 first:border-t-0 md:grid-cols-[14rem_1fr] md:gap-12">
       <h2 className="text-2xl">{title}</h2>
       <div className="max-w-2xl min-w-0">{children}</div>
     </section>
@@ -25,35 +25,65 @@ function Fact({ label, value }: { label: string; value: string | null }) {
   );
 }
 
+/** Sections with nothing to show yet, listed together in one placeholder. */
+function missingSections(project: Project) {
+  const sections: [string, boolean][] = [
+    ["challenge", !project.challenge],
+    ["design decisions", !project.designDecisions.length],
+    ["process", !project.process.length],
+    ["solution", !project.solution],
+    ["live experience link", !project.liveUrl],
+    ["video demonstration", !project.video],
+    ["images", !project.images.length],
+  ];
+  return sections.filter(([, missing]) => missing).map(([name]) => name);
+}
+
 export function CaseStudy({ project }: { project: Project }) {
   const pathway = getPathway(project.pathway);
-  const next =
-    projects[(projects.indexOf(project) + 1) % projects.length] ?? project;
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const missing = missingSections(project);
+  const [cover, ...gallery] = project.images;
 
   return (
     <article>
       <header className="bg-ink text-white">
         <div className="shell py-14 lg:py-20">
-          <div className="flex flex-wrap items-center gap-4 text-base">
-            {pathway && (
-              <Link
-                href={`/pathways/${pathway.slug}`}
-                className="py-2 underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
-              >
-                {pathway.title}
-              </Link>
-            )}
-            <StatusLabel status={project.status} />
-          </div>
-          <h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,7vw,5rem)] wrap-anywhere">
-            {project.title}
-          </h1>
-          <p className="mt-6 max-w-xl text-xl">{project.summary}</p>
-          {project.liveUrl && (
-            <div className="mt-9">
-              <ButtonLink href={project.liveUrl}>Open live experience</ButtonLink>
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-4 text-base">
+                {pathway && (
+                  <Link
+                    href={`/pathways/${pathway.slug}`}
+                    className="py-2 underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
+                  >
+                    {pathway.title}
+                  </Link>
+                )}
+                <StatusLabel status={project.status} />
+              </div>
+              <h1 className="mt-5 text-[clamp(2.4rem,5vw,3.75rem)] wrap-anywhere">
+                {project.title}
+              </h1>
+              <p className="mt-5 max-w-xl text-xl">{project.summary}</p>
+              {project.liveUrl && (
+                <div className="mt-8">
+                  <ButtonLink href={project.liveUrl}>
+                    {project.liveLabel}
+                  </ButtonLink>
+                </div>
+              )}
             </div>
-          )}
+            {cover && (
+              <Image
+                {...cover}
+                alt={cover.alt}
+                priority
+                sizes="(min-width: 1024px) 560px, 90vw"
+                className="h-auto w-full rounded-3xl"
+              />
+            )}
+          </div>
           <dl className="mt-14 grid gap-8 border-t border-white/25 pt-8 text-base sm:grid-cols-3">
             <Fact label="Audience" value={project.audience} />
             <Fact label="My role" value={project.role} />
@@ -63,78 +93,78 @@ export function CaseStudy({ project }: { project: Project }) {
       </header>
 
       <div className="shell py-10">
-        <div className="[&>section:first-child]:border-t-0">
+        {project.challenge && (
           <Row title="Challenge">
-            {project.challenge ? (
-              <p className="text-xl">{project.challenge}</p>
-            ) : (
-              <Placeholder>the problem this project set out to solve.</Placeholder>
-            )}
+            <p className="text-xl">{project.challenge}</p>
           </Row>
+        )}
+        {project.solution && (
           <Row title="Solution">
-            {project.solution ? (
-              <p>{project.solution}</p>
-            ) : (
-              <Placeholder>what was made and how learners use it.</Placeholder>
+            <p className="mb-6 text-xl last:mb-0">{project.solution}</p>
+            {project.learnersDo.length > 0 && (
+              <Disclosure title="What learners do">
+                <ol className="list-decimal space-y-2 pl-6 marker:font-semibold">
+                  {project.learnersDo.map((action) => (
+                    <li key={action}>{action}</li>
+                  ))}
+                </ol>
+              </Disclosure>
             )}
           </Row>
-          <Row title="Design decisions">
-            {project.designDecisions.length ? (
-              project.designDecisions.map(({ decision, reason }) => (
-                <Disclosure key={decision} title={decision}>
-                  <p>{reason}</p>
-                </Disclosure>
-              ))
-            ) : (
-              <Placeholder>key choices, each with its reason.</Placeholder>
-            )}
-          </Row>
-          <Row title="Process">
-            {project.process.length ? (
-              project.process.map(({ stage, detail }) => (
-                <Disclosure key={stage} title={stage}>
-                  <p>{detail}</p>
-                </Disclosure>
-              ))
-            ) : (
-              <Placeholder>the stages, from first brief to final version.</Placeholder>
-            )}
-          </Row>
-          {!project.liveUrl && (
-            <Row title="Live experience">
-              <Placeholder>a link to try it.</Placeholder>
-            </Row>
-          )}
+        )}
+        {project.video && (
           <Row title="Video demonstration">
-            {project.video ? (
-              <VideoFrame
-                video={project.video}
-                title={`${project.title}: video demonstration`}
-                note=""
-                className="aspect-video"
-              />
-            ) : (
-              <Placeholder>a short walkthrough.</Placeholder>
-            )}
+            <VideoFrame
+              video={project.video}
+              title={`${project.title}: video demonstration`}
+              note=""
+              className="aspect-video"
+            />
           </Row>
+        )}
+        {project.designDecisions.length > 0 && (
+          <Row title="Design decisions">
+            {project.designDecisions.map(({ decision, reason }) => (
+              <Disclosure key={decision} title={decision}>
+                <p>{reason}</p>
+              </Disclosure>
+            ))}
+          </Row>
+        )}
+        {project.process.length > 0 && (
+          <Row title="Process">
+            {project.process.map(({ stage, detail }) => (
+              <Disclosure key={stage} title={stage}>
+                <p>{detail}</p>
+              </Disclosure>
+            ))}
+          </Row>
+        )}
+        {gallery.length > 0 && (
           <Row title="Images">
-            {project.images.length ? (
-              <div className="space-y-6">
-                {project.images.map((image) => (
-                  <Image
-                    key={image.src}
-                    {...image}
-                    alt={image.alt}
-                    sizes="(min-width: 768px) 672px, 90vw"
-                    className="h-auto w-full rounded-2xl"
-                  />
-                ))}
-              </div>
-            ) : (
-              <Placeholder>screens from the finished work.</Placeholder>
-            )}
+            <div className="space-y-6">
+              {gallery.map((image) => (
+                <Image
+                  key={image.src}
+                  {...image}
+                  alt={image.alt}
+                  sizes="(min-width: 768px) 672px, 90vw"
+                  className="h-auto w-full rounded-2xl"
+                />
+              ))}
+            </div>
           </Row>
-        </div>
+        )}
+        {project.note && (
+          <Row title="Note">
+            <p className="text-base">{project.note}</p>
+          </Row>
+        )}
+        {missing.length > 0 && (
+          <Row title="Coming next">
+            <Placeholder>{missing.join(", ")}.</Placeholder>
+          </Row>
+        )}
       </div>
 
       {next !== project && (

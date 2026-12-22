@@ -27,9 +27,16 @@ export function Contact() {
                 {href ? (
                   <a
                     href={href}
+                    {...(href.startsWith("http") && {
+                      target: "_blank",
+                      rel: "noreferrer",
+                    })}
                     className="underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
                   >
                     {text || label}
+                    {href.startsWith("http") && (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    )}
                   </a>
                 ) : (
                   "To be added"

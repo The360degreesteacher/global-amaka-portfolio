@@ -66,7 +66,7 @@ export default function HomePage() {
               View all work
             </ButtonLink>
           </div>
-          <ProjectList projects={projects.filter((p) => p.selected)} />
+          <ProjectList layout="row" projects={projects.filter((p) => p.selected)} />
         </div>
       </section>
 
@@ -100,7 +100,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <ButtonLink href={`/work/${academy.projectSlug}`} variant="white">
-                Explore the case study
+                See the project
               </ButtonLink>
               {academy.url && (
                 <ButtonLink href={academy.url} variant="outline">
