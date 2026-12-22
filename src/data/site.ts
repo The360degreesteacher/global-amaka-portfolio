@@ -113,8 +113,8 @@ export const processSteps: {
 export type Course = {
   title: string;
   description: string;
-  /** Shown whole, never cropped. Until one is supplied, a drawing stands in. */
-  image: { src: string; alt: string } | null;
+  /** Shown whole, never cropped. */
+  image: { src: string; alt: string };
 };
 
 export const academy = {
@@ -134,9 +134,10 @@ export const academy = {
       title: "LinkedIn Makeover Lab",
       description:
         "Build a profile that communicates your value, strengthens your professional presence and opens doors.",
-      // When the image is in public/images, use:
-      // { src: "/images/linkedin-makeover-lab.webp", alt: "LinkedIn Makeover Lab course inside The360Degrees Academy" }
-      image: null,
+      image: {
+        src: "/images/linkedin-makeover-lab.webp",
+        alt: "LinkedIn Makeover Lab course inside The360Degrees Academy",
+      },
     },
     {
       title: "The Vision Board Studio",
