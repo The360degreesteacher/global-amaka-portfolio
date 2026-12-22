@@ -28,7 +28,7 @@ export function Contact() {
                   href={href}
                   {...(href.startsWith("http") && {
                     target: "_blank",
-                    rel: "noreferrer",
+                    rel: "noopener noreferrer",
                   })}
                   className="underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
                 >

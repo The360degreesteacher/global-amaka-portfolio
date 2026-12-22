@@ -1,4 +1,5 @@
 import { About } from "@/components/about";
+import { Academy } from "@/components/academy";
 import { ButtonLink } from "@/components/button-link";
 import { Contact } from "@/components/contact";
 import { IntroVideo } from "@/components/intro-video";
@@ -6,7 +7,7 @@ import { PathwayCard } from "@/components/pathway-card";
 import { ProcessExplorer } from "@/components/process-explorer";
 import { ProjectList } from "@/components/project-card";
 import { pathways, projects } from "@/data/projects";
-import { academy, site } from "@/data/site";
+import { site } from "@/data/site";
 
 export default function HomePage() {
   return (
@@ -77,37 +78,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        id="academy"
-        aria-labelledby="academy-title"
-        className="section bg-pink text-white"
-      >
-        <div className="shell">
-          <h2
-            id="academy-title"
-            className="text-[clamp(2.25rem,8vw,6rem)] wrap-anywhere"
-          >
-            {academy.name}
-          </h2>
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
-            <p className="text-xl">
-              {academy.summary}
-              <br />
-              <strong className="font-semibold">{academy.role}</strong>
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <ButtonLink href={`/work/${academy.projectSlug}`} variant="white">
-                See the project
-              </ButtonLink>
-              {academy.url && (
-                <ButtonLink href={academy.url} variant="outline">
-                  Visit the academy
-                </ButtonLink>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      <Academy />
 
       <About />
 

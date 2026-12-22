@@ -110,12 +110,44 @@ export const processSteps: {
   },
 ];
 
+export type Course = {
+  title: string;
+  description: string;
+  /** Shown whole, never cropped. Until one is supplied, a drawing stands in. */
+  image: { src: string; alt: string } | null;
+};
+
 export const academy = {
   name: "The360Degrees Academy",
   role: "Founder and Chief Learning Officer",
-  summary: "A home for practical courses and professional growth.",
-  url: "https://www.the360degreesacademy.com.ng" as string | null,
+  heading: "Learning designed for real progress.",
+  description:
+    "I founded The360Degrees Academy to create practical, interactive learning experiences that help educators and professionals build skills they can use.",
+  /** Both course cards and the main button lead here. */
+  coursesUrl: "https://the360degreesacademy.com.ng/courses/",
+  buttonLabel: "Explore Academy Courses",
+  newTabLabel: "Academy course catalogue, opens in a new tab",
+  founderLinkLabel: "See My Role as Founder",
   projectSlug: "the360degrees-academy",
+  courses: [
+    {
+      title: "LinkedIn Makeover Lab",
+      description:
+        "Build a profile that communicates your value, strengthens your professional presence and opens doors.",
+      // When the image is in public/images, use:
+      // { src: "/images/linkedin-makeover-lab.webp", alt: "LinkedIn Makeover Lab course inside The360Degrees Academy" }
+      image: null,
+    },
+    {
+      title: "The Vision Board Studio",
+      description:
+        "Turn your vision into clear goals, an actionable plan and consistent progress.",
+      image: {
+        src: "/images/vision-board-studio.webp",
+        alt: "The Vision Board Studio course from The360Degrees Academy",
+      },
+    },
+  ] as Course[],
 };
 
 export const about = {

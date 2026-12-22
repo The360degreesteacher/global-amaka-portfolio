@@ -10,17 +10,25 @@ const styles = {
 export function ButtonLink({
   href,
   variant = "pink",
+  newTabLabel = "opens in a new tab",
   children,
 }: {
   href: string;
   variant?: keyof typeof styles;
+  /** Read to screen readers after the label on external links. */
+  newTabLabel?: string;
   children: React.ReactNode;
 }) {
   const className = `inline-flex min-h-13 items-center justify-center rounded-full px-7 py-2 text-center text-base font-semibold transition-colors ${styles[variant]}`;
   return /^https?:/.test(href) ? (
-    <a href={href} className={className} target="_blank" rel="noreferrer">
+    <a
+      href={href}
+      className={className}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> ({newTabLabel})</span>
     </a>
   ) : (
     <Link href={href} className={className}>
