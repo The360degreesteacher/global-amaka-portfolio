@@ -34,7 +34,7 @@ export function IntroVideo({ video }: { video: IntroVideoData }) {
           type="button"
           aria-label={`Play video: ${video.title}`}
           onClick={() => setPlaying(true)}
-          className="group absolute inset-0 flex size-full items-center justify-center rounded-2xl -outline-offset-8 focus-visible:-outline-offset-8"
+          className="group absolute inset-0 flex size-full items-end justify-start rounded-2xl p-5 sm:p-7 -outline-offset-8 focus-visible:-outline-offset-8"
         >
           {video.poster && (
             <Image
@@ -46,7 +46,7 @@ export function IntroVideo({ video }: { video: IntroVideoData }) {
               className="object-cover"
             />
           )}
-          <span className="relative flex size-18 items-center justify-center rounded-full bg-pink text-white ring-4 ring-white transition-transform group-hover:scale-110 group-focus-visible:ring-8">
+          <span className="relative flex size-16 items-center justify-center rounded-full bg-pink text-white ring-4 ring-white transition-transform group-hover:scale-110 group-focus-visible:ring-8 sm:size-18">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
