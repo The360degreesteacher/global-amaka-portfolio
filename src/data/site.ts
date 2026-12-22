@@ -26,9 +26,9 @@ export const site = {
   supportingLine:
     "Interactive learning, curriculum, platforms and AI-powered tools.",
   introVideo: {
-    youtubeId: "PSl_Xv_yYG4",
+    youtubeId: "jdLrC2lbkRw",
     title: "Meet Global Amaka",
-    poster: "/images/intro-video-still.jpg",
+    poster: "/images/intro-video-jdLrC2lbkRw.jpg",
   } as IntroVideo | null,
 };
 
