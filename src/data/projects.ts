@@ -60,6 +60,8 @@ export type Project = {
   liveUrl: string | null;
   /** Button text for the live link. */
   liveLabel: string;
+  /** Read to screen readers after the button text. */
+  liveNewTabLabel?: string;
   video: Video | null;
   /** The first image is also the cover. */
   images: ProjectImage[];
@@ -246,6 +248,14 @@ const allProjects: Project[] = [
     solution:
       "A six-stage interactive assignment that places learners inside Room 305 and asks them to inspect, make decisions and prepare the room for its next guest.",
     liveUrl: "https://grand-aurelia-hotel-training.vercel.app/",
+    images: [
+      {
+        src: "/images/grand-aurelia-hotel-room-305.webp",
+        alt: "Grand Aurelia Hotel Room 305 guest-service decision simulation",
+        width: 1672,
+        height: 941,
+      },
+    ],
     note: "Grand Aurelia Hotel is a fictional company. This is an original professional portfolio demonstration and does not confer an accredited qualification.",
   },
   {
@@ -741,6 +751,15 @@ const allProjects: Project[] = [
     liveUrl:
       "https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://files.bpcontent.cloud/2025/12/07/04/20251207042019-CVCU4I7V.json",
     liveLabel: "Try Mini Amaka",
+    liveNewTabLabel: "Mini Amaka chatbot, opens in a new tab",
+    images: [
+      {
+        src: "/images/mini-amaka.webp",
+        alt: "Mini Amaka AI teaching assistant for ESL teachers",
+        width: 1672,
+        height: 941,
+      },
+    ],
   },
 ];
 

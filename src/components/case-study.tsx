@@ -64,7 +64,10 @@ export function CaseStudy({ project }: { project: Project }) {
               <p className="mt-5 max-w-xl text-xl">{project.summary}</p>
               {project.liveUrl && (
                 <div className="mt-8">
-                  <ButtonLink href={project.liveUrl}>
+                  <ButtonLink
+                    href={project.liveUrl}
+                    newTabLabel={project.liveNewTabLabel}
+                  >
                     {project.liveLabel}
                   </ButtonLink>
                 </div>

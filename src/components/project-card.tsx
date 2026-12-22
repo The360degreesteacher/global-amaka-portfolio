@@ -37,7 +37,7 @@ export function ProjectCard({
         {cover ? (
           <Image
             src={cover.src}
-            alt=""
+            alt={cover.alt}
             fill
             sizes={sizes}
             className="object-contain"
