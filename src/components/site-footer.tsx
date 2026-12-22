@@ -5,11 +5,17 @@ export function SiteFooter() {
   return (
     <footer className="bg-ink text-white">
       <div className="shell text-base">
-        <div className="flex flex-col gap-6 border-t border-white/20 py-10 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.name}
-          </p>
-          <nav aria-label="Footer">
+        <div className="flex flex-col gap-6 border-t border-white/20 py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div className="text-pretty">
+            <p>
+              © {new Date().getFullYear()} {site.fullName} (also known as{" "}
+              {site.name}). All rights reserved.
+            </p>
+            <p className="mt-2 text-sm text-white/80">
+              Portfolio designed and developed by {site.fullName}.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="lg:shrink-0">
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {navigation.map(({ label, href }) => (
                 <li key={href}>
