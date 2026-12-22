@@ -17,10 +17,14 @@ const layouts: Record<Layout, { card: string; sizes: string }> = {
 export function ProjectCard({
   project,
   layout = "tile",
+  headingLevel = 3,
 }: {
   project: Project;
   layout?: Layout;
+  /** Keeps the outline in order when a list sits inside a subsection. */
+  headingLevel?: 3 | 4;
 }) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   const cover = project.images[0];
   const { card, sizes } = layouts[layout];
 
@@ -45,11 +49,11 @@ export function ProjectCard({
       <div className="flex grow items-start justify-between gap-6 px-3 py-5">
         <div>
           <p className="text-base text-muted">
-            {getPathway(project.pathway)?.title}
+            {project.group ?? getPathway(project.pathway)?.title}
           </p>
-          <h3 className="mt-2 text-2xl decoration-pink decoration-3 underline-offset-6 group-hover:underline sm:text-3xl">
+          <Heading className="mt-2 text-2xl decoration-pink decoration-3 underline-offset-6 group-hover:underline sm:text-3xl">
             {project.title}
-          </h3>
+          </Heading>
           <p className="mt-3">{project.summary}</p>
         </div>
         <Arrow className="mt-9 group-hover:translate-x-1.5" />
@@ -61,15 +65,22 @@ export function ProjectCard({
 export function ProjectList({
   projects,
   layout = "tile",
+  headingLevel = 3,
 }: {
   projects: Project[];
   layout?: Layout;
+  /** Keeps the outline in order when a list sits inside a subsection. */
+  headingLevel?: 3 | 4;
 }) {
   return (
     <ul className={`grid gap-5 ${layout === "tile" ? "md:grid-cols-2" : ""}`}>
       {projects.map((project) => (
         <li key={project.slug}>
-          <ProjectCard project={project} layout={layout} />
+          <ProjectCard
+            project={project}
+            layout={layout}
+            headingLevel={headingLevel}
+          />
         </li>
       ))}
     </ul>

@@ -16,12 +16,16 @@ export type PathwaySlug =
   | "curriculum-design"
   | "learning-platforms";
 
+export type ProjectGroup = "Interactive Science" | "Interactive Mathematics";
+
 export type Pathway = {
   slug: PathwaySlug;
   title: string;
   line: string;
   detail: string;
   includes: string[];
+  /** Optional subsections. Projects join one through their `group`. */
+  groups?: ProjectGroup[];
 };
 
 export type ProjectImage = {
@@ -36,11 +40,14 @@ export type Project = {
   slug: string;
   title: string;
   pathway: PathwaySlug;
+  group?: ProjectGroup;
   /** Drafts are left out of the site completely. */
   status: "draft" | "published";
   /** Show on the homepage. */
   selected: boolean;
   summary: string;
+  projectType: string | null;
+  organization: string | null;
   challenge: string | null;
   audience: string | null;
   role: string | null;
@@ -64,28 +71,29 @@ export const pathways: Pathway[] = [
   {
     slug: "organizations",
     title: "Organizations",
-    line: "Workplace learning and simulations",
+    line: "I design learning experiences that solve workplace and business problems.",
     detail: "People practise real decisions before the stakes are real.",
     includes: ["Corporate learning", "Workplace simulations"],
   },
   {
     slug: "k12-schools",
     title: "K–12 Schools",
-    line: "Interactive curriculum experiences",
+    line: "I turn curriculum into interactive experiences learners can explore, practise and understand.",
     detail: "Pupils explore, respond and create, not just read and recall.",
     includes: ["Interactive lessons", "Curriculum experiences"],
+    groups: ["Interactive Science", "Interactive Mathematics"],
   },
   {
     slug: "curriculum-design",
     title: "Curriculum Design",
-    line: "Learning journeys built with purpose",
+    line: "I design purposeful curricula that connect outcomes, content, practice and assessment.",
     detail: "Outcomes, activities and assessment point the same way.",
-    includes: ["Curriculum design", "Course design"],
+    includes: ["Curriculum design", "Course design", "Storyboarding"],
   },
   {
     slug: "learning-platforms",
     title: "Learning Platforms",
-    line: "Academies, tools and web applications",
+    line: "I build digital learning platforms that bring courses, tools and learner journeys together.",
     detail: "The platform supports the learning, never the reverse.",
     includes: ["Learning platforms", "AI-assisted web applications"],
   },
@@ -93,6 +101,8 @@ export const pathways: Pathway[] = [
 
 /** Every field a new project starts with. */
 const empty = {
+  projectType: null,
+  organization: null,
   challenge: null,
   audience: null,
   role: null,
@@ -130,7 +140,8 @@ const allProjects: Project[] = [
     designDecisions: [
       {
         decision: "Set it on a first shift",
-        reason: "Learners move from orientation to independent safety judgement.",
+        reason:
+          "Learners move from orientation to independent safety judgement.",
       },
       {
         decision: "Make the environment inspectable",
@@ -147,7 +158,14 @@ const allProjects: Project[] = [
       "Respond to forklift and pedestrian situations",
       "Complete a final safety assessment",
     ],
-    tools: ["Claude Code", "ChatGPT", "Google Flow", "HeyGen", "GitHub", "Vercel"],
+    tools: [
+      "Claude Code",
+      "ChatGPT",
+      "Google Flow",
+      "HeyGen",
+      "GitHub",
+      "Vercel",
+    ],
     liveUrl: "https://xyz-logistics-safety-training.vercel.app/",
     video: youtube("iIk9796NmxY"),
     images: [
@@ -175,7 +193,8 @@ const allProjects: Project[] = [
     designDecisions: [
       {
         decision: "Let learners fail safely",
-        reason: "Unproductive choices have consequences and a structured way to recover.",
+        reason:
+          "Unproductive choices have consequences and a structured way to recover.",
       },
       {
         decision: "Assess with real workplace tasks",
@@ -211,12 +230,33 @@ const allProjects: Project[] = [
   },
   {
     ...empty,
+    slug: "room-305",
+    title: "Room 305 — Ready for the Next Guest?",
+    pathway: "organizations",
+    status: "published",
+    selected: false,
+    summary:
+      "I designed an interactive hotel-housekeeping experience where learners inspect, decide and apply professional guest-readiness standards.",
+    organization: "Grand Aurelia Hotel",
+    challenge:
+      "Room-readiness standards can remain procedural when employees only read checklists or watch demonstrations.",
+    audience:
+      "Hotel housekeeping staff and hospitality employees responsible for preparing guest rooms",
+    role: "End-to-end instructional design, scenario design and interactive development",
+    solution:
+      "A six-stage interactive assignment that places learners inside Room 305 and asks them to inspect, make decisions and prepare the room for its next guest.",
+    liveUrl: "https://grand-aurelia-hotel-training.vercel.app/",
+    note: "Grand Aurelia Hotel is a fictional company. This is an original professional portfolio demonstration and does not confer an accredited qualification.",
+  },
+  {
+    ...empty,
     slug: "cybersecurity-simulation",
     title: "ADSS Cybersecurity Simulation",
     pathway: "organizations",
     status: "published",
     selected: false,
-    summary: "Staff practise judgement before a real threat reaches their inbox.",
+    summary:
+      "Staff practise judgement before a real threat reaches their inbox.",
     audience: "Workplace staff",
     designDecisions: [
       {
@@ -237,36 +277,6 @@ const allProjects: Project[] = [
       },
     ],
   },
-  {
-    ...empty,
-    slug: "first-30-days-at-nexora",
-    title: "Your First 30 Days at Nexora",
-    pathway: "organizations",
-    status: "published",
-    selected: false,
-    summary: "A guided first month for new employees.",
-    audience: "New employees",
-    designDecisions: [
-      {
-        decision: "Follow the calendar",
-        reason:
-          "The path runs from Day 1 through the first month, so new hires know what comes next.",
-      },
-    ],
-    solution:
-      "An onboarding course that introduces the work, the people and the expectations ahead.",
-    tools: ["Articulate Rise 360"],
-    liveUrl: "https://share.articulate.com/X_U8KymjdTLe1I6vqo8pL",
-    liveLabel: "Explore the onboarding",
-    images: [
-      {
-        src: "/images/nexora-first-30-days.webp",
-        alt: "Your First 30 Days at Nexora onboarding course cover",
-        width: 1448,
-        height: 1086,
-      },
-    ],
-  },
 
   // ---------- K–12 Schools ----------
   {
@@ -274,10 +284,12 @@ const allProjects: Project[] = [
     slug: "digestive-journey",
     title: "The Digestive Journey",
     pathway: "k12-schools",
+    group: "Interactive Science",
     status: "published",
     selected: true,
     summary: "Learners choose a food and follow it through the body.",
-    challenge: "Digestion happens inside the body, where learners can’t observe it.",
+    challenge:
+      "Digestion happens inside the body, where learners can’t observe it.",
     audience: "Learners aged 10–14",
     role: "Learning experience design and development",
     designDecisions: [
@@ -300,7 +312,14 @@ const allProjects: Project[] = [
       "Explore nutrient absorption",
       "Complete interactive assessments",
     ],
-    tools: ["React", "TypeScript", "Vite", "Tailwind CSS", "Animated SVG", "Claude Code"],
+    tools: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Animated SVG",
+      "Claude Code",
+    ],
     liveUrl: "https://digestive-journey.vercel.app/",
     video: youtube("1oLitHu_Kow"),
     images: [
@@ -317,6 +336,7 @@ const allProjects: Project[] = [
     slug: "respiratory-journey",
     title: "The Respiratory Journey",
     pathway: "k12-schools",
+    group: "Interactive Science",
     status: "published",
     selected: false,
     summary: "Learners follow a breath and discover how the lungs work.",
@@ -362,6 +382,7 @@ const allProjects: Project[] = [
     slug: "circulatory-journey",
     title: "The Circulatory Journey",
     pathway: "k12-schools",
+    group: "Interactive Science",
     status: "published",
     selected: false,
     summary: "Learners trace a blood cell, then run a pulse investigation.",
@@ -402,6 +423,7 @@ const allProjects: Project[] = [
     slug: "excretory-journey",
     title: "Excretory Journey",
     pathway: "k12-schools",
+    group: "Interactive Science",
     status: "published",
     selected: false,
     summary: "Young learners explore how the body removes waste.",
@@ -412,7 +434,8 @@ const allProjects: Project[] = [
     designDecisions: [
       {
         decision: "Show cause and effect",
-        reason: "Learners explore what happens and why, without relying on text alone.",
+        reason:
+          "Learners explore what happens and why, without relying on text alone.",
       },
     ],
     solution:
@@ -441,6 +464,7 @@ const allProjects: Project[] = [
     slug: "photosynthesis-journey",
     title: "Photosynthesis Journey",
     pathway: "k12-schools",
+    group: "Interactive Science",
     status: "published",
     selected: false,
     summary: "Learners plant a seed and travel inside the leaf.",
@@ -481,6 +505,7 @@ const allProjects: Project[] = [
     slug: "living-plant-lab",
     title: "Living Plant Lab",
     pathway: "k12-schools",
+    group: "Interactive Science",
     status: "published",
     selected: false,
     summary: "A virtual lab for testing what drives photosynthesis.",
@@ -520,6 +545,51 @@ const allProjects: Project[] = [
     ],
     note: "This is an educational prototype. Results come from an illustrative model, not laboratory measurements, and the model has not been independently validated.",
   },
+  {
+    ...empty,
+    slug: "polygon-city",
+    title: "Polygon City",
+    pathway: "k12-schools",
+    group: "Interactive Mathematics",
+    status: "published",
+    selected: false,
+    summary:
+      "Learners design and build a virtual city while exploring polygons, geometric properties and mathematical relationships.",
+    projectType: "Interactive Mathematics Experience",
+    audience: "Grade 4 and elementary mathematics learners",
+    role: "End-to-end learning experience design and interactive development",
+    liveUrl: "https://polygon-city-osii.vercel.app/",
+  },
+  {
+    ...empty,
+    slug: "decimal-supermarket",
+    title: "Decimal Supermarket",
+    pathway: "k12-schools",
+    group: "Interactive Mathematics",
+    status: "published",
+    selected: false,
+    summary:
+      "Learners apply decimal concepts through shopping, budgeting, calculating totals and giving change.",
+    projectType: "Interactive Mathematics Experience",
+    audience: "Grade 4 and elementary mathematics learners",
+    role: "End-to-end learning experience design and interactive development",
+    liveUrl: "https://decimal-supermarket.vercel.app/",
+  },
+  {
+    ...empty,
+    slug: "multiplication-bakery",
+    title: "Multiplication Bakery",
+    pathway: "k12-schools",
+    group: "Interactive Mathematics",
+    status: "published",
+    selected: false,
+    summary:
+      "Learners run a virtual bakery and solve multiplication problems through orders, baking and customer-service challenges.",
+    projectType: "Interactive Mathematics Experience",
+    audience: "Grade 4 and elementary mathematics learners",
+    role: "End-to-end learning experience design and interactive development",
+    liveUrl: "https://multiplication-bakery.vercel.app/",
+  },
 
   // ---------- Curriculum Design ----------
   {
@@ -534,7 +604,13 @@ const allProjects: Project[] = [
     role: "Chief Instructional Designer",
     solution:
       "A coherent programme: I designed the courses, developed the digital materials and managed the Moodle environment.",
-    tools: ["Moodle", "Articulate Storyline 360", "Rise 360", "Genially", "WeAreLearning"],
+    tools: [
+      "Moodle",
+      "Articulate Storyline 360",
+      "Rise 360",
+      "Genially",
+      "WeAreLearning",
+    ],
   },
   {
     ...empty,
@@ -627,10 +703,12 @@ const allProjects: Project[] = [
       },
       {
         decision: "Follow one educator",
-        reason: "Ada Okafor, a fictional teacher, gives each task a realistic context.",
+        reason:
+          "Ada Okafor, a fictional teacher, gives each task a realistic context.",
       },
     ],
-    solution: "A product simulation with ten guided tasks, each with hints and feedback.",
+    solution:
+      "A product simulation with ten guided tasks, each with hints and feedback.",
     learnersDo: [
       "Add professional information",
       "Review qualifications and experience",

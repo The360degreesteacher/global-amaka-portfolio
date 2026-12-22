@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PathwayPage({ params }: Props) {
   const pathway = getPathway((await params).slug);
   if (!pathway) notFound();
+  const projects = getProjectsByPathway(pathway.slug);
   const others = pathways.filter(({ slug }) => slug !== pathway.slug);
 
   return (
@@ -46,7 +47,23 @@ export default async function PathwayPage({ params }: Props) {
           <h2 id="projects-title" className="mb-10 text-4xl">
             Projects
           </h2>
-          <ProjectList projects={getProjectsByPathway(pathway.slug)} />
+          {pathway.groups ? (
+            <div className="space-y-16">
+              {pathway.groups.map((group) => (
+                <section key={group} aria-label={group}>
+                  <h3 className="mb-6 border-t-2 border-ink pt-5 text-3xl">
+                    {group}
+                  </h3>
+                  <ProjectList
+                    headingLevel={4}
+                    projects={projects.filter((p) => p.group === group)}
+                  />
+                </section>
+              ))}
+            </div>
+          ) : (
+            <ProjectList projects={projects} />
+          )}
         </div>
       </section>
       <nav aria-labelledby="others-title" className="shell py-16">

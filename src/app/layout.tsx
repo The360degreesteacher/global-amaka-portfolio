@@ -13,17 +13,20 @@ const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
+const pageTitle = `${site.fullName} | ${site.role} | ${site.name}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
   title: {
-    default: `${site.name} | ${site.role}`,
+    default: pageTitle,
     template: `%s | ${site.name}`,
   },
-  description: `${site.headline} ${site.supportingLine}`,
+  description: `${site.fullName}, known professionally as ${site.name}. ${site.supportingLine}`,
+  authors: [{ name: site.fullName }],
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | ${site.role}`,
+    title: pageTitle,
     description: site.headline,
   },
 };

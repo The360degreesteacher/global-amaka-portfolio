@@ -21,6 +21,7 @@ export type Video =
 
 export const site = {
   name: "Global Amaka",
+  fullName: "Chiamaka Mbaegbu",
   role: "Instructional Designer",
   headline: "I design learning people can experience, practise and apply.",
   supportingLine:
@@ -41,9 +42,20 @@ export const navigation = [
   { label: "Contact", href: "/#contact" },
 ];
 
+/** An enquiry page, not a calendar or booking system. */
+const enquiryUrl = "https://the360degreesacademy.com.ng/enquire/";
+
+export const speaking = {
+  title: "Speaking and Consulting",
+  description:
+    "I speak, facilitate and consult on instructional design, curriculum, interactive learning and AI in education.",
+  buttonLabel: "Speaking & Consulting Enquiries",
+  linkText: "Make an enquiry",
+  url: enquiryUrl,
+};
+
 /**
  * Use full addresses: "mailto:name@example.com", "https://..."
- * To add a booking link, copy an entry and label it "Book a call".
  */
 export const contactLinks: {
   label: string;
@@ -60,9 +72,15 @@ export const contactLinks: {
     text: "View my profile",
     href: "https://www.linkedin.com/in/chiamaka-mbaegbu-080370126",
   },
+  { label: speaking.title, text: speaking.linkText, href: speaking.url },
 ];
 
-export const processSteps = [
+export const processSteps: {
+  title: string;
+  summary: string;
+  question: string;
+  link?: { label: string; href: string };
+}[] = [
   {
     title: "Discover",
     summary: "Find the real performance or learning gap.",
@@ -75,8 +93,10 @@ export const processSteps = [
   },
   {
     title: "Design",
-    summary: "Map the journey, the practice and the feedback.",
-    question: "Where will learners decide, try and reflect?",
+    summary:
+      "Map the learning journey, practice, feedback and key scenes before development begins.",
+    question: "What will learners see, hear, decide and do?",
+    link: { label: "View Storyboard Sample", href: "/storyboard" },
   },
   {
     title: "Build",
@@ -99,26 +119,40 @@ export const academy = {
 };
 
 export const about = {
+  title: "About Chiamaka Mbaegbu",
+  identity: "Known professionally as Global Amaka",
   statement:
-    "15 years of teaching taught me to ask one question first: what should someone be able to do after this?",
-  disciplines: [
+    "I design for what people need to do—not just what they need to know.",
+  introduction: [
+    "I’m Chiamaka Mbaegbu, known professionally as Global Amaka—an instructional designer and curriculum developer with 15 years in education and three years designing digital learning experiences.",
+    "My classroom experience taught me how people learn. My instructional-design practice taught me how to turn that understanding into curricula, simulations, courses and learning platforms that support real performance.",
+  ],
+  experience: [
+    { years: 15, field: "in education" },
+    { years: 3, field: "in instructional design" },
+  ],
+  philosophy: {
+    highlight: "I don’t begin with a course. I begin with the problem.",
+    support:
+      "Not every performance challenge requires training. I first identify the real gap, the people affected and what needs to change. When learning is the right solution, I design experiences that help people practise, make decisions, receive feedback, create and solve problems.",
+  },
+  principles: [
     {
-      title: "Instructional Designer",
-      detail: "I shape content into practice, feedback and measurable outcomes.",
+      title: "Diagnose before designing",
+      detail:
+        "I identify whether the challenge is truly a learning problem before recommending a solution.",
     },
     {
-      title: "Curriculum Developer",
-      detail: "I sequence learning so each step prepares people for the next.",
+      title: "Design for action",
+      detail:
+        "I create opportunities to practise, make decisions, receive feedback and apply learning.",
     },
     {
-      title: "Learning Experience Designer",
-      detail: "I design how learning looks, feels and responds.",
-    },
-    {
-      title: "AI Learning Innovator",
-      detail: "I use AI to build useful tools and web applications for learning.",
+      title: "Build the right solution",
+      detail:
+        "The answer may be a curriculum, simulation, course, learning platform or performance-support tool.",
     },
   ],
-  speaking:
-    "I also speak and consult on instructional design, curriculum and AI in learning.",
+  closing:
+    "That philosophy guides everything I build—from K–12 curriculum experiences to workplace simulations, academies and AI-powered learning tools.",
 };

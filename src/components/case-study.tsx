@@ -4,9 +4,16 @@ import { getPathway, projects, type Project } from "@/data/projects";
 import { Arrow } from "./arrow";
 import { ButtonLink } from "./button-link";
 import { Disclosure } from "./disclosure";
+import { PathwayMark } from "./pathway-mark";
 import { VideoFrame } from "./video-frame";
 
-function Row({ title, children }: { title: string; children: React.ReactNode }) {
+function Row({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="grid gap-5 border-t border-line py-12 first:border-t-0 md:grid-cols-[14rem_1fr] md:gap-12">
       <h2 className="text-2xl">{title}</h2>
@@ -19,8 +26,19 @@ export function CaseStudy({ project }: { project: Project }) {
   const pathway = getPathway(project.pathway);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const [cover, ...gallery] = project.images;
+  const hasDetail = Boolean(
+    project.challenge ||
+    project.solution ||
+    project.video ||
+    project.designDecisions.length ||
+    project.process.length ||
+    gallery.length ||
+    project.note,
+  );
   // Empty details are left out, never shown as gaps.
   const facts = [
+    { label: "Project type", value: project.projectType },
+    { label: "Organization", value: project.organization },
     { label: "Audience", value: project.audience },
     { label: "My role", value: project.role },
     { label: "Tools", value: project.tools.join(", ") },
@@ -52,13 +70,18 @@ export function CaseStudy({ project }: { project: Project }) {
                 </div>
               )}
             </div>
-            {cover && (
+            {cover ? (
               <Image
                 {...cover}
                 alt={cover.alt}
                 priority
                 sizes="(min-width: 1024px) 560px, 90vw"
                 className="h-auto w-full rounded-3xl"
+              />
+            ) : (
+              <PathwayMark
+                slug={project.pathway}
+                className="hidden w-72 justify-self-center [--mark-accent:var(--color-pink)] lg:block"
               />
             )}
           </div>
@@ -75,74 +98,76 @@ export function CaseStudy({ project }: { project: Project }) {
         </div>
       </header>
 
-      <div className="shell py-10">
-        {project.challenge && (
-          <Row title="Challenge">
-            <p className="text-xl">{project.challenge}</p>
-          </Row>
-        )}
-        {project.solution && (
-          <Row title="Solution">
-            <p className="mb-6 text-xl last:mb-0">{project.solution}</p>
-            {project.learnersDo.length > 0 && (
-              <Disclosure title="What learners do">
-                <ol className="list-decimal space-y-2 pl-6 marker:font-semibold">
-                  {project.learnersDo.map((action) => (
-                    <li key={action}>{action}</li>
-                  ))}
-                </ol>
-              </Disclosure>
-            )}
-          </Row>
-        )}
-        {project.video && (
-          <Row title="Video demonstration">
-            <VideoFrame
-              video={project.video}
-              title={`${project.title}: video demonstration`}
-              className="aspect-video"
-            />
-          </Row>
-        )}
-        {project.designDecisions.length > 0 && (
-          <Row title="Design decisions">
-            {project.designDecisions.map(({ decision, reason }) => (
-              <Disclosure key={decision} title={decision}>
-                <p>{reason}</p>
-              </Disclosure>
-            ))}
-          </Row>
-        )}
-        {project.process.length > 0 && (
-          <Row title="Process">
-            {project.process.map(({ stage, detail }) => (
-              <Disclosure key={stage} title={stage}>
-                <p>{detail}</p>
-              </Disclosure>
-            ))}
-          </Row>
-        )}
-        {gallery.length > 0 && (
-          <Row title="Images">
-            <div className="space-y-6">
-              {gallery.map((image) => (
-                <Image
-                  key={image.src}
-                  {...image}
-                  alt={image.alt}
-                  sizes="(min-width: 768px) 672px, 90vw"
-                  className="h-auto w-full rounded-2xl"
-                />
+      {hasDetail && (
+        <div className="shell py-10">
+          {project.challenge && (
+            <Row title="Challenge">
+              <p className="text-xl">{project.challenge}</p>
+            </Row>
+          )}
+          {project.solution && (
+            <Row title="Solution">
+              <p className="mb-6 text-xl last:mb-0">{project.solution}</p>
+              {project.learnersDo.length > 0 && (
+                <Disclosure title="What learners do">
+                  <ol className="list-decimal space-y-2 pl-6 marker:font-semibold">
+                    {project.learnersDo.map((action) => (
+                      <li key={action}>{action}</li>
+                    ))}
+                  </ol>
+                </Disclosure>
+              )}
+            </Row>
+          )}
+          {project.video && (
+            <Row title="Video demonstration">
+              <VideoFrame
+                video={project.video}
+                title={`${project.title}: video demonstration`}
+                className="aspect-video"
+              />
+            </Row>
+          )}
+          {project.designDecisions.length > 0 && (
+            <Row title="Design decisions">
+              {project.designDecisions.map(({ decision, reason }) => (
+                <Disclosure key={decision} title={decision}>
+                  <p>{reason}</p>
+                </Disclosure>
               ))}
-            </div>
-          </Row>
-        )}
-        {project.note && (
-          <Row title="Note">
-            <p className="text-base">{project.note}</p>
-          </Row>
-        )}
-      </div>
+            </Row>
+          )}
+          {project.process.length > 0 && (
+            <Row title="Process">
+              {project.process.map(({ stage, detail }) => (
+                <Disclosure key={stage} title={stage}>
+                  <p>{detail}</p>
+                </Disclosure>
+              ))}
+            </Row>
+          )}
+          {gallery.length > 0 && (
+            <Row title="Images">
+              <div className="space-y-6">
+                {gallery.map((image) => (
+                  <Image
+                    key={image.src}
+                    {...image}
+                    alt={image.alt}
+                    sizes="(min-width: 768px) 672px, 90vw"
+                    className="h-auto w-full rounded-2xl"
+                  />
+                ))}
+              </div>
+            </Row>
+          )}
+          {project.note && (
+            <Row title="Note">
+              <p className="text-base">{project.note}</p>
+            </Row>
+          )}
+        </div>
+      )}
 
       {next !== project && (
         <Link

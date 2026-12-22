@@ -16,7 +16,7 @@ export function ButtonLink({
   variant?: keyof typeof styles;
   children: React.ReactNode;
 }) {
-  const className = `inline-flex min-h-13 items-center justify-center rounded-full px-7 text-base font-semibold transition-colors ${styles[variant]}`;
+  const className = `inline-flex min-h-13 items-center justify-center rounded-full px-7 py-2 text-center text-base font-semibold transition-colors ${styles[variant]}`;
   return /^https?:/.test(href) ? (
     <a href={href} className={className} target="_blank" rel="noreferrer">
       {children}
