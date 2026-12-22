@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-ink: #120d10;
+  /* White on pink is 4.7:1. Pink on white is the same. */
+  --color-pink: #e0007a;
+  --color-blush: #fff1f7;
+  --color-line: #ead9e1;
+  --color-muted: #5c4f56;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white font-sans text-lg leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-white);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+@utility section {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+@utility title-lg {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
