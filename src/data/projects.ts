@@ -62,6 +62,8 @@ export type Project = {
   liveLabel: string;
   /** Read to screen readers after the button text. */
   liveNewTabLabel?: string;
+  /** Replaces the whole accessible name of the live link. */
+  liveAccessibleLabel?: string;
   video: Video | null;
   /** The first image is also the cover. */
   images: ProjectImage[];
@@ -219,6 +221,10 @@ const allProjects: Project[] = [
       "Complete a leadership assessment",
     ],
     tools: ["Claude Code", "Generative AI", "GitHub", "Vercel"],
+    liveUrl: "https://the-difficult-conversation.vercel.app/",
+    liveLabel: "Try It Yourself",
+    liveAccessibleLabel:
+      "Try The Difficult Conversation interactive experience, opens in a new tab",
     video: youtube("_dlLzU52zwI"),
     images: [
       {

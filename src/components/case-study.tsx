@@ -67,6 +67,7 @@ export function CaseStudy({ project }: { project: Project }) {
                   <ButtonLink
                     href={project.liveUrl}
                     newTabLabel={project.liveNewTabLabel}
+                    accessibleLabel={project.liveAccessibleLabel}
                   >
                     {project.liveLabel}
                   </ButtonLink>

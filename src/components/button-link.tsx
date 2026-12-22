@@ -11,12 +11,15 @@ export function ButtonLink({
   href,
   variant = "pink",
   newTabLabel = "opens in a new tab",
+  accessibleLabel,
   children,
 }: {
   href: string;
   variant?: keyof typeof styles;
   /** Read to screen readers after the label on external links. */
   newTabLabel?: string;
+  /** Replaces the whole accessible name on external links. */
+  accessibleLabel?: string;
   children: React.ReactNode;
 }) {
   const className = `inline-flex min-h-13 items-center justify-center rounded-full px-7 py-2 text-center text-base font-semibold transition-colors ${styles[variant]}`;
@@ -26,6 +29,7 @@ export function ButtonLink({
       className={className}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={accessibleLabel}
     >
       {children}
       <span className="sr-only"> ({newTabLabel})</span>
