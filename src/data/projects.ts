@@ -628,7 +628,7 @@ const allProjects: Project[] = [
     title: "Teach ESL Like a Pro",
     pathway: "curriculum-design",
     status: "published",
-    selected: false,
+    selected: true,
     summary: "A 29-lecture course for people who want to teach English.",
     audience: "Beginner to intermediate ESL teachers",
     role: "Course creator",
