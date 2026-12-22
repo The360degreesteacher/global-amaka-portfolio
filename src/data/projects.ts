@@ -222,7 +222,6 @@ const allProjects: Project[] = [
     ],
     tools: ["Claude Code", "Generative AI", "GitHub", "Vercel"],
     liveUrl: "https://the-difficult-conversation.vercel.app/",
-    liveLabel: "Try It Yourself",
     liveAccessibleLabel:
       "Try The Difficult Conversation interactive experience, opens in a new tab",
     video: youtube("_dlLzU52zwI"),
