@@ -462,8 +462,8 @@ const allProjects: Project[] = [
     liveUrl: "https://excretory-journey.vercel.app/",
     images: [
       {
-        src: "/images/excretory-journey.webp",
-        alt: "Illustrated human body showing the lungs, kidneys and bladder",
+        src: "/images/excretory-journey-thumbnail.png",
+        alt: "Excretory Journey interactive human waste-removal learning experience",
         width: 1672,
         height: 941,
       },
@@ -503,8 +503,8 @@ const allProjects: Project[] = [
     liveUrl: "https://photosynthesis-journey.vercel.app/",
     images: [
       {
-        src: "/images/photosynthesis-journey.webp",
-        alt: "Illustrated plant with glowing roots, sunlight and a magnified leaf cross-section",
+        src: "/images/photosynthesis-journey-thumbnail.png",
+        alt: "Photosynthesis Journey interactive learning experience inside a leaf",
         width: 1672,
         height: 941,
       },
@@ -569,6 +569,14 @@ const allProjects: Project[] = [
     audience: "Grade 4 and elementary mathematics learners",
     role: "End-to-end learning experience design and interactive development",
     liveUrl: "https://polygon-city-osii.vercel.app/",
+    images: [
+      {
+        src: "/images/polygon-city-thumbnail.png",
+        alt: "Polygon City interactive geometry and city-building experience",
+        width: 1672,
+        height: 941,
+      },
+    ],
   },
   {
     ...empty,
@@ -584,6 +592,14 @@ const allProjects: Project[] = [
     audience: "Grade 4 and elementary mathematics learners",
     role: "End-to-end learning experience design and interactive development",
     liveUrl: "https://decimal-supermarket.vercel.app/",
+    images: [
+      {
+        src: "/images/decimal-supermarket-thumbnail.png",
+        alt: "Decimal Supermarket interactive shopping and budgeting simulation",
+        width: 1672,
+        height: 941,
+      },
+    ],
   },
   {
     ...empty,
@@ -599,6 +615,14 @@ const allProjects: Project[] = [
     audience: "Grade 4 and elementary mathematics learners",
     role: "End-to-end learning experience design and interactive development",
     liveUrl: "https://multiplication-bakery.vercel.app/",
+    images: [
+      {
+        src: "/images/multiplication-bakery-thumbnail.png",
+        alt: "Multiplication Bakery interactive multiplication and customer-order simulation",
+        width: 1672,
+        height: 941,
+      },
+    ],
   },
 
   // ---------- Curriculum Design ----------
