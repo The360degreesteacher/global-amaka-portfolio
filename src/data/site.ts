@@ -1,7 +1,15 @@
 /**
- * Site-wide details. Anything set to `null` shows a labelled placeholder
- * instead of a link, so the site never contains a dead link.
+ * Site-wide details. Anything set to `null` is hidden from visitors.
  */
+
+export type IntroVideo = {
+  /** The part of the YouTube address after youtu.be/ */
+  youtubeId: string;
+  /** Read aloud by screen readers. */
+  title: string;
+  /** A 16:9 still in /public, shown before the video plays. */
+  poster: string | null;
+};
 
 export type Video =
   /** A file in /public, e.g. "/video/intro.mp4". Captions are a .vtt file. */
@@ -17,7 +25,11 @@ export const site = {
   headline: "I design learning people can experience, practise and apply.",
   supportingLine:
     "Interactive learning, curriculum, platforms and AI-powered tools.",
-  introVideo: null as Video | null,
+  introVideo: {
+    youtubeId: "PSl_Xv_yYG4",
+    title: "Meet Global Amaka",
+    poster: "/images/intro-video-still.jpg",
+  } as IntroVideo | null,
 };
 
 export const navigation = [
@@ -29,11 +41,14 @@ export const navigation = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** Use full addresses: "mailto:name@example.com", "https://..." */
+/**
+ * Use full addresses: "mailto:name@example.com", "https://..."
+ * To add a booking link, copy an entry and label it "Book a call".
+ */
 export const contactLinks: {
   label: string;
   text: string;
-  href: string | null;
+  href: string;
 }[] = [
   {
     label: "Email",
@@ -45,7 +60,6 @@ export const contactLinks: {
     text: "View my profile",
     href: "https://www.linkedin.com/in/chiamaka-mbaegbu-080370126",
   },
-  { label: "Book a call", text: "", href: null },
 ];
 
 export const processSteps = [

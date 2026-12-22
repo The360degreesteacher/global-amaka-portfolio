@@ -1,10 +1,10 @@
 import { ButtonLink } from "@/components/button-link";
 import { Contact } from "@/components/contact";
 import { Disclosure } from "@/components/disclosure";
+import { IntroVideo } from "@/components/intro-video";
 import { PathwayCard } from "@/components/pathway-card";
 import { ProcessExplorer } from "@/components/process-explorer";
 import { ProjectList } from "@/components/project-card";
-import { VideoFrame } from "@/components/video-frame";
 import { pathways, projects } from "@/data/projects";
 import { about, academy, site } from "@/data/site";
 
@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <section aria-labelledby="hero-title" className="bg-ink text-white">
-        <div className="shell grid gap-14 pt-10 pb-20 lg:grid-cols-[1fr_23rem] lg:items-center lg:gap-20 lg:pt-14 lg:pb-24">
+        <div className="shell grid gap-14 pt-10 pb-20 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pt-14 lg:pb-24">
           <div>
             <p className="font-display text-2xl leading-tight font-bold uppercase sm:text-3xl">
               {site.name}
@@ -20,11 +20,11 @@ export default function HomePage() {
             <p className="mt-1 text-xl">{site.role}</p>
             <h1
               id="hero-title"
-              className="mt-10 text-[clamp(2.6rem,6.2vw,4.75rem)]"
+              className="mt-10 text-[clamp(2.6rem,5vw,4rem)]"
             >
               {site.headline}
             </h1>
-            <p className="mt-7 max-w-xl text-xl">{site.supportingLine}</p>
+            <p className="mt-7 max-w-xl text-xl text-balance">{site.supportingLine}</p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <ButtonLink href="/work">Explore My Work</ButtonLink>
               <ButtonLink href="/#process" variant="outline">
@@ -32,12 +32,7 @@ export default function HomePage() {
               </ButtonLink>
             </div>
           </div>
-          <VideoFrame
-            video={site.introVideo}
-            title="Meet Global Amaka"
-            note="Placeholder: introduction video coming soon."
-            className="aspect-square sm:aspect-4/3 lg:aspect-4/5"
-          />
+          {site.introVideo && <IntroVideo video={site.introVideo} />}
         </div>
       </section>
 

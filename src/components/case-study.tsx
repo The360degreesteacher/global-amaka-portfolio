@@ -4,7 +4,6 @@ import { getPathway, projects, type Project } from "@/data/projects";
 import { Arrow } from "./arrow";
 import { ButtonLink } from "./button-link";
 import { Disclosure } from "./disclosure";
-import { Placeholder, StatusLabel } from "./placeholder";
 import { VideoFrame } from "./video-frame";
 
 function Row({ title, children }: { title: string; children: React.ReactNode }) {
@@ -16,34 +15,16 @@ function Row({ title, children }: { title: string; children: React.ReactNode }) 
   );
 }
 
-function Fact({ label, value }: { label: string; value: string | null }) {
-  return (
-    <div>
-      <dt className="font-semibold">{label}</dt>
-      <dd className="mt-1">{value || "To be added"}</dd>
-    </div>
-  );
-}
-
-/** Sections with nothing to show yet, listed together in one placeholder. */
-function missingSections(project: Project) {
-  const sections: [string, boolean][] = [
-    ["challenge", !project.challenge],
-    ["design decisions", !project.designDecisions.length],
-    ["process", !project.process.length],
-    ["solution", !project.solution],
-    ["live experience link", !project.liveUrl],
-    ["video demonstration", !project.video],
-    ["images", !project.images.length],
-  ];
-  return sections.filter(([, missing]) => missing).map(([name]) => name);
-}
-
 export function CaseStudy({ project }: { project: Project }) {
   const pathway = getPathway(project.pathway);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const missing = missingSections(project);
   const [cover, ...gallery] = project.images;
+  // Empty details are left out, never shown as gaps.
+  const facts = [
+    { label: "Audience", value: project.audience },
+    { label: "My role", value: project.role },
+    { label: "Tools", value: project.tools.join(", ") },
+  ].filter(({ value }) => value);
 
   return (
     <article>
@@ -51,17 +32,14 @@ export function CaseStudy({ project }: { project: Project }) {
         <div className="shell py-14 lg:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-4 text-base">
-                {pathway && (
-                  <Link
-                    href={`/pathways/${pathway.slug}`}
-                    className="py-2 underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
-                  >
-                    {pathway.title}
-                  </Link>
-                )}
-                <StatusLabel status={project.status} />
-              </div>
+              {pathway && (
+                <Link
+                  href={`/pathways/${pathway.slug}`}
+                  className="inline-block py-2 text-base underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
+                >
+                  {pathway.title}
+                </Link>
+              )}
               <h1 className="mt-5 text-[clamp(2.4rem,5vw,3.75rem)] wrap-anywhere">
                 {project.title}
               </h1>
@@ -84,11 +62,16 @@ export function CaseStudy({ project }: { project: Project }) {
               />
             )}
           </div>
-          <dl className="mt-14 grid gap-8 border-t border-white/25 pt-8 text-base sm:grid-cols-3">
-            <Fact label="Audience" value={project.audience} />
-            <Fact label="My role" value={project.role} />
-            <Fact label="Tools" value={project.tools.join(", ")} />
-          </dl>
+          {facts.length > 0 && (
+            <dl className="mt-14 grid gap-8 border-t border-white/25 pt-8 text-base sm:grid-cols-3">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="font-semibold">{label}</dt>
+                  <dd className="mt-1">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </header>
 
@@ -117,7 +100,6 @@ export function CaseStudy({ project }: { project: Project }) {
             <VideoFrame
               video={project.video}
               title={`${project.title}: video demonstration`}
-              note=""
               className="aspect-video"
             />
           </Row>
@@ -158,11 +140,6 @@ export function CaseStudy({ project }: { project: Project }) {
         {project.note && (
           <Row title="Note">
             <p className="text-base">{project.note}</p>
-          </Row>
-        )}
-        {missing.length > 0 && (
-          <Row title="Coming next">
-            <Placeholder>{missing.join(", ")}.</Placeholder>
           </Row>
         )}
       </div>

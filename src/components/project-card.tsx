@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getPathway, type Project } from "@/data/projects";
 import { Arrow } from "./arrow";
 import { PathwayMark } from "./pathway-mark";
-import { StatusLabel } from "./placeholder";
 
 type Layout = "row" | "tile";
 
@@ -45,10 +44,9 @@ export function ProjectCard({
       </div>
       <div className="flex grow items-start justify-between gap-6 px-3 py-5">
         <div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-muted">
+          <p className="text-base text-muted">
             {getPathway(project.pathway)?.title}
-            <StatusLabel status={project.status} />
-          </div>
+          </p>
           <h3 className="mt-2 text-2xl decoration-pink decoration-3 underline-offset-6 group-hover:underline sm:text-3xl">
             {project.title}
           </h3>

@@ -10,11 +10,7 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return {
-    title: project?.title,
-    description: project?.summary,
-    robots: project?.status === "published" ? undefined : { index: false },
-  };
+  return { title: project?.title, description: project?.summary };
 }
 
 export default async function ProjectPage({ params }: Props) {

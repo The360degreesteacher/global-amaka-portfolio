@@ -4,10 +4,10 @@ import type { Video } from "./site";
  * HOW TO EDIT A PROJECT
  * 1. Find it in `projects` below, or copy one and give it a new `slug`.
  * 2. Replace `null` or an empty list `[]` with real information.
- *    Anything left empty shows a labelled placeholder on the page.
+ *    Anything left empty is hidden from visitors.
  * 3. Put images in /public/images and refer to them as "/images/name.jpg".
- * 4. Change `status` to "published" when the case study is ready.
- *    Until then the page is labelled and hidden from search engines.
+ * 4. Set `status` to "published" when the case study is ready.
+ *    Drafts do not appear anywhere on the site.
  */
 
 export type PathwaySlug =
@@ -36,12 +36,8 @@ export type Project = {
   slug: string;
   title: string;
   pathway: PathwaySlug;
-  /**
-   * placeholder: the project itself is still to be chosen
-   * in-progress: a real project whose case study is incomplete
-   * published: ready for visitors
-   */
-  status: "placeholder" | "in-progress" | "published";
+  /** Drafts are left out of the site completely. */
+  status: "draft" | "published";
   /** Show on the homepage. */
   selected: boolean;
   summary: string;
@@ -117,7 +113,7 @@ const youtube = (id: string): Video => ({
   src: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
 });
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   // ---------- Organizations ----------
   {
     ...empty,
@@ -669,6 +665,10 @@ export const projects: Project[] = [
     liveLabel: "Try Mini Amaka",
   },
 ];
+
+export const projects = allProjects.filter(
+  ({ status }) => status === "published",
+);
 
 export const getProject = (slug: string) =>
   projects.find((project) => project.slug === slug);

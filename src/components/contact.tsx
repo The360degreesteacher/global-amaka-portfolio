@@ -24,23 +24,19 @@ export function Contact() {
             >
               <dt className="font-display text-xl font-semibold">{label}</dt>
               <dd>
-                {href ? (
-                  <a
-                    href={href}
-                    {...(href.startsWith("http") && {
-                      target: "_blank",
-                      rel: "noreferrer",
-                    })}
-                    className="underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
-                  >
-                    {text || label}
-                    {href.startsWith("http") && (
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    )}
-                  </a>
-                ) : (
-                  "To be added"
-                )}
+                <a
+                  href={href}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noreferrer",
+                  })}
+                  className="underline decoration-pink decoration-3 underline-offset-6 hover:decoration-white"
+                >
+                  {text}
+                  {href.startsWith("http") && (
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  )}
+                </a>
               </dd>
             </div>
           ))}

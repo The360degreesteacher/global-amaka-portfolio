@@ -18,9 +18,9 @@ npm run build    # production build with type checks
 | Hero, video, contact links, process, academy, about | `src/data/site.ts` |
 | Colours and type | `src/app/globals.css` |
 
-Empty fields (`null` or `[]`) show a labelled placeholder, never a dead link.
-Put images in `public/images`. Set a project's `status` to `"published"` when its
-case study is ready; until then it is labelled and hidden from search engines.
+Empty fields (`null` or `[]`) are hidden from visitors. Put images in
+`public/images`. A project with `status: "draft"` stays off the site until you
+change it to `"published"`.
 
 ## Deploy
 
